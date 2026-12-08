@@ -421,3 +421,42 @@ body {
     transition: none;
   }
 }
+
+.projector-stage {
+  width: 100%;
+  height: clamp(18rem, 55vw, 34rem);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  overflow: hidden;
+  background: #e9f2fe;
+}
+
+.projector-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+
+.projector-stage canvas:active {
+  cursor: grabbing;
+}
+
+.projector-controls:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.projector-controls label {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.projector-controls button {
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
+}

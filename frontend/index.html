@@ -121,7 +121,35 @@
 
             <p id="stats-status" class="visually-hidden" role="status"></p>
         </div>
-        </section>
+      </section>
+      <section class="promo-section" id="projector" aria-labelledby="projector-title">
+        <div class="container">
+            <h2 id="projector-title">Кинопроектор в 3D</h2>
+            <p>Потяни изображение, чтобы осмотреть проектор со всех сторон.</p>
+
+            <p id="projector-status" role="status" hidden></p>
+            <div id="projector-stage" class="projector-stage" hidden></div>
+
+            <div id="projector-controls" class="projector-controls" hidden>
+            <label for="projector-speed">
+                Скорость вращения
+                <input id="projector-speed" type="range"
+                    min="0.15" max="2" step="0.05" value="0.6">
+            </label>
+
+            <label for="projector-color">
+                Цвет корпуса
+                <input id="projector-color" type="color" value="#244de8">
+            </label>
+
+            <button id="projector-pause" type="button" class="primary-link">
+                Приостановить вращение
+            </button>
+            </div>
+
+            <noscript><p>Для интерактивной сцены нужен JavaScript.</p></noscript>
+        </div>
+      </section>
       <section class="promo-section" id="contacts" aria-labelledby="contacts-title">
         <div class="container">
             <h2 id="contacts-title" data-reveal>Контакты</h2>
@@ -142,5 +170,6 @@
 
         <script type="module" src="./script.js"></script>
         <script type="module" src="./stats.js"></script>
+        <script type="module" src="./projector.js"></script>
   </body>
 </html>
