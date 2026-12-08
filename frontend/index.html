@@ -72,7 +72,56 @@
           </div>
         </div>
       </section>
+      <section class="promo-section" id="stats" aria-labelledby="stats-title">
+        <div class="container">
+            <h2 id="stats-title">Статистика просмотров</h2>
+            <p>Демонстрационные данные</p>
 
+            <div id="stats-periods" class="gallery-controls" role="group"
+                aria-label="Период статистики" hidden>
+            <button type="button" class="primary-link" data-period="week"
+                    aria-pressed="true">Неделя</button>
+            <button type="button" class="primary-link" data-period="month"
+                    aria-pressed="false">Месяц</button>
+            <button type="button" class="primary-link" data-period="year"
+                    aria-pressed="false">Год</button>
+            </div>
+
+            <svg class="stats-chart" viewBox="0 0 560 390" role="img"
+                aria-labelledby="chart-title chart-summary">
+            <title id="chart-title">Активность зрителей «Кадра»</title>
+            <desc id="chart-summary">Неделя. 120 просмотров, 65% досмотров,
+                36 добавлений в список.</desc>
+
+            <rect x="1" y="1" width="558" height="388" rx="18" class="chart-panel"/>
+
+            <path d="M32 30 L32 50 L49 40 Z" class="chart-accent"/>
+            <text x="60" y="47" class="chart-label">Просмотры</text>
+            <text id="stat-views" x="528" y="47" text-anchor="end"
+                    class="chart-value">120</text>
+            <path d="M32 172 H528" class="chart-track" stroke-width="2"/>
+            <path id="views-line" class="chart-line"
+                    d="M32 155 L114 140 L197 147 L280 112 L362 125 L445 95 L528 81"/>
+
+            <text x="32" y="225" class="chart-label">Досмотры</text>
+            <circle cx="465" cy="219" r="42" class="chart-track" stroke-width="8"/>
+            <circle id="completion-ring" cx="465" cy="219" r="42"
+                    transform="rotate(-90 465 219)" stroke-dasharray="171.53 263.89"
+                    class="chart-ring"/>
+            <text id="stat-completion" x="465" y="226" text-anchor="middle"
+                    class="chart-value">65%</text>
+
+            <text x="32" y="309" class="chart-label">Добавили в список</text>
+            <text id="stat-saved" x="528" y="309" text-anchor="end"
+                    class="chart-value">36</text>
+            <rect x="32" y="326" width="496" height="18" rx="9" class="chart-bar-track"/>
+            <rect id="saved-bar" x="32" y="326" width="496" height="18" rx="9"
+                    class="chart-bar chart-accent"/>
+            </svg>
+
+            <p id="stats-status" class="visually-hidden" role="status"></p>
+        </div>
+        </section>
       <section class="promo-section" id="contacts" aria-labelledby="contacts-title">
         <div class="container">
             <h2 id="contacts-title" data-reveal>Контакты</h2>
@@ -92,5 +141,6 @@
         </dialog>
 
         <script type="module" src="./script.js"></script>
+        <script type="module" src="./stats.js"></script>
   </body>
 </html>

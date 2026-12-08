@@ -336,3 +336,88 @@ body {
   font-family: inherit;
   cursor: pointer;
 }
+
+.stats-chart {
+  display: block;
+  width: min(100%, 42rem);
+  height: auto;
+  margin-top: 1.25rem;
+  color: #0c1528;
+}
+
+.chart-panel {
+  fill: #f5f8fe;
+  stroke: var(--border);
+}
+
+.chart-label,
+.chart-value {
+  fill: currentColor;
+  font-size: 22px;
+}
+
+.chart-value {
+  font-weight: 750;
+}
+
+.chart-track,
+.chart-line,
+.chart-ring {
+  fill: none;
+}
+
+.chart-track {
+  stroke: var(--border);
+}
+
+.chart-line,
+.chart-ring {
+  stroke: var(--accent);
+  stroke-linecap: round;
+}
+
+.chart-line {
+  stroke-width: 4;
+}
+
+.chart-ring {
+  stroke-width: 8;
+  transition: stroke-dashoffset 550ms ease-out;
+}
+
+.chart-accent {
+  fill: var(--accent);
+}
+
+.chart-bar-track {
+  fill: var(--border);
+}
+
+.chart-bar {
+  transform-box: fill-box;
+  transform-origin: left center;
+  transform: scaleX(var(--saved-share, 0.3));
+  transition: transform 550ms ease-out;
+}
+
+#stats-periods button[aria-pressed="false"] {
+  background: #e9f2fe;
+  color: #1233c4;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chart-ring,
+  .chart-bar {
+    transition: none;
+  }
+}
