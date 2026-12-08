@@ -460,3 +460,27 @@ body {
   font-family: inherit;
   cursor: pointer;
 }
+
+.section-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+}
+
+.section-nav .nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+@media (max-width: 700px) {
+  .header-inner {
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    padding-block: 0.75rem;
+  }
+
+  .section-nav {
+    flex-basis: 100%;
+  }
+}

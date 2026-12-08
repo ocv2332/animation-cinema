@@ -120,7 +120,7 @@ async function loadMovies() {
   catalogStatus.classList.add("is-loading");
 
   try {
-    const response = await fetch(import.meta.env.BASE_URL + "movies.json");
+    const response = await fetch("/api/movies");
 
     if (!response.ok) {
       throw new Error("HTTP " + response.status);
@@ -146,3 +146,19 @@ async function loadMovies() {
 }
 
 loadMovies();
+
+const projectorSection = document.querySelector("#projector");
+const projectorStatus = document.querySelector("#projector-status");
+
+const projectorObserver = new IntersectionObserver(([entry], observer) => {
+  if (!entry.isIntersecting) return;
+
+  observer.disconnect();
+  import("./projector.js").catch((error) => {
+    projectorStatus.textContent = "Не удалось загрузить 3D-сцену.";
+    projectorStatus.hidden = false;
+    console.error("Ошибка загрузки 3D-сцены", error);
+  });
+}, { rootMargin: "200px 0px" });
+
+projectorObserver.observe(projectorSection);

@@ -1,0 +1,35 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: kadr
+      POSTGRES_USER: kadr
+      POSTGRES_PASSWORD: local-dev-password
+    volumes:
+      - kadr-data:/var/lib/postgresql/data
+      - ./backend/database/init/init.sql:/docker-entrypoint-initdb.d/01-movies.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "kadr", "-d", "kadr"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgres://kadr:local-dev-password@db:5432/kadr?sslmode=disable
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8080:8080"
+
+  web:
+    build: ./frontend
+    depends_on:
+      - api
+    ports:
+      - "127.0.0.1:8081:80"
+
+volumes:
+  kadr-data:
