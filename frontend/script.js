@@ -1,3 +1,58 @@
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
+
+const motion = gsap.matchMedia();
+
+motion.add("(prefers-reduced-motion: no-preference)", () => {
+  const entrance = { y: 16, opacity: 0, duration: 0.4 };
+
+  gsap.timeline({ defaults: { ease: "power2.out" } })
+    .from(".hero h1", entrance)
+    .from(".hero p", entrance, "-=0.15")
+    .from(".hero .primary-link", entrance, "-=0.15");
+
+  const sections = document.querySelectorAll("#benefits, .catalog, #contacts");
+
+  sections.forEach((section) => {
+    gsap.from(section.querySelectorAll("[data-reveal]"), {
+      y: 20,
+      opacity: 0,
+      duration: 0.5,
+      stagger: 0.12,
+      ease: "power2.out",
+      scrollTrigger: {
+        trigger: section,
+        start: "clamp(top 82%)",
+        once: true,
+      },
+    });
+  });
+
+  const gallery = gsap.timeline({ paused: true }).from(".collection-list li", {
+    y: 16,
+    opacity: 0.25,
+    duration: 0.65,
+    stagger: 0.3,
+    immediateRender: false,
+  });
+
+  const controls = document.querySelector("#gallery-controls");
+  const controller = new AbortController();
+  const options = { signal: controller.signal };
+
+  controls.hidden = false;
+  controls.querySelector("[data-play]").addEventListener("click", () => gallery.play(), options);
+  controls.querySelector("[data-pause]").addEventListener("click", () => gallery.pause(), options);
+  controls.querySelector("[data-restart]").addEventListener("click", () => gallery.restart(), options);
+
+  return () => {
+    controller.abort();
+    controls.hidden = true;
+  };
+});
+
 const list = document.querySelector("#movie-list");
 const catalogStatus = document.querySelector("#catalog-status");
 const preview = document.querySelector(".movie-preview");
@@ -80,6 +135,7 @@ async function loadMovies() {
 
     movies.forEach(renderMovie);
     preview.hidden = false;
+    ScrollTrigger.refresh();
     catalogStatus.textContent = "";
   } catch (error) {
     catalogStatus.textContent = "Каталог не загрузился. Обновите страницу.";

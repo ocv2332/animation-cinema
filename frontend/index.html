@@ -23,10 +23,42 @@
         <a class="primary-link" href="#catalog">Открыть каталог</a>
       </section>
 
+      <section class="promo-section" id="benefits" aria-labelledby="benefits-title">
+        <div class="container">
+            <h2 id="benefits-title" data-reveal>Почему «Кадр»</h2>
+            <ul class="promo-grid">
+            <li data-reveal>Авторские и фестивальные фильмы в одном каталоге.</li>
+            <li data-reveal>Жанр и краткое описание в карточке каждого фильма.</li>
+            <li data-reveal>Подборки по темам: от морских историй до городских драм.</li>
+            </ul>
+        </div>
+      </section>
+
       <section class="catalog" aria-labelledby="catalog-title">
         <div class="container">
           <div class="catalog-panel" id="catalog" tabindex="-1">
-            <h2 id="catalog-title">Каталог фильмов</h2>
+            <h2 id="catalog-title" data-reveal>Галерея фильмов</h2>
+            <p data-reveal>Открой карточку фильма, чтобы прочитать описание.</p>
+            <div id="gallery-controls" class="gallery-controls" hidden>
+                <button type="button" class="primary-link" data-play>Запустить</button>
+                <button type="button" class="primary-link" data-pause>Пауза</button>
+                <button type="button" class="primary-link" data-restart>Сначала</button>
+            </div>
+            <ul class="promo-grid collection-list">
+                <li>Море и острова</li>
+                <li>Городские истории</li>
+                <li>Тихие триллеры</li>
+            </ul>
+            <noscript>
+            <ul aria-label="Фильмы в каталоге">
+                <li>Линия прибоя</li>
+                <li>Северный рейс</li>
+                <li>Белый шум</li>
+                <li>Третий этаж</li>
+                <li>На глубине</li>
+                <li>После дождя</li>
+            </ul>
+            </noscript>
             <p id="catalog-status" class="catalog-status" role="status"></p>
             <div class="catalog-layout">
                 <ul id="movie-list" class="movie-list" aria-label="Фильмы"></ul>
@@ -38,6 +70,14 @@
                 </article>
                 </div>
           </div>
+        </div>
+      </section>
+
+      <section class="promo-section" id="contacts" aria-labelledby="contacts-title">
+        <div class="container">
+            <h2 id="contacts-title" data-reveal>Контакты</h2>
+            <p data-reveal>Предложения по фильмам и подборкам</p>
+            <p data-reveal>Демонстрационный адрес: team@kadr.example</p>
         </div>
       </section>
     </main>
