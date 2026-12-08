@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Кадр — независимое кино</title>
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body>
+    <header class="site-header" id="top">
+      <div class="container header-inner">
+        <a class="brand" href="#top" aria-label="Кадр, главная">КАДР</a>
+        <nav aria-label="Основная навигация">
+          <a class="nav-link" href="#catalog">Каталог</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero container" aria-labelledby="hero-title">
+        <h1 id="hero-title">Независимое кино</h1>
+        <p>Авторские фильмы, фестивальные драмы и документальное кино.</p>
+        <a class="primary-link" href="#catalog">Открыть каталог</a>
+      </section>
+
+      <section class="catalog" aria-labelledby="catalog-title">
+        <div class="container">
+          <div class="catalog-panel" id="catalog" tabindex="-1">
+            <h2 id="catalog-title">Каталог фильмов</h2>
+            <p id="catalog-status" class="catalog-status" role="status"></p>
+            <div class="catalog-layout">
+                <ul id="movie-list" class="movie-list" aria-label="Фильмы"></ul>
+
+                <article class="movie-preview" aria-labelledby="preview-title" hidden>
+                    <p id="preview-genre" class="movie-genre"></p>
+                    <h3 id="preview-title"></h3>
+                    <p id="preview-description"></p>
+                </article>
+                </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <dialog class="movie-dialog" id="movie-dialog" aria-labelledby="dialog-title">
+        <p id="dialog-genre" class="movie-genre"></p>
+        <h2 id="dialog-title"></h2>
+        <p id="dialog-description"></p>
+
+        <form method="dialog">
+            <button class="primary-link" type="submit" autofocus>Закрыть</button>
+        </form>
+        </dialog>
+
+        <script type="module" src="./script.js"></script>
+  </body>
+</html>
